@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Passeio Interativo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+  <!-- Áudio ambiente (sem botão) -->
+    <audio id="audio-ambiente" src="audios/audio_fundo.mpeg" autoplay></audio>
+
+
+    <div class="gallery">
+        <img src="missao/frente.jpg" alt="Fundo 1" onclick="window.location.href='casarao.html'">
+        <img src="pirarucu/pirarucu direita ou eszaquerda.jpg" alt="Fundo 2" onclick="window.location.href='pirarucu.html'">
+        <img src="artesanato/direita.jpg" alt="Fundo 2" onclick="window.location.href='artesanato.html'">
+    </div>
+
+    <script>
+        const backgrounds = [
+            'artesanato/direita.jpg',
+            'artesanato/esquerda.jpg',
+            'artesanato/fundo.jpg'
+        ];
+        let currentIndex = 0;
+
+        function changeBackground(imageUrl) {
+            document.body.style.opacity = 0.5;
+            setTimeout(() => {
+                document.body.style.backgroundImage = `url('${imageUrl}')`;
+                document.body.style.opacity = 1;
+                if (backgrounds.includes(imageUrl)) {
+                    currentIndex = backgrounds.indexOf(imageUrl);
+                }
+            }, 350);
+        }
+
+        function nextBackground() {
+            currentIndex = (currentIndex + 1) % backgrounds.length;
+            changeBackground(backgrounds[currentIndex]);
+        }
+
+        function prevBackground() {
+            currentIndex = (currentIndex - 1 + backgrounds.length) % backgrounds.length;
+            changeBackground(backgrounds[currentIndex]);
+        }
+
+        // Atalhos de teclado: seta esquerda e direita
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') nextBackground();
+            if (e.key === 'ArrowLeft') prevBackground();
+        });
+    </script>
+
+</body>
+
+</html>

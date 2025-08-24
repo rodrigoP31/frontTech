@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Passeio Interativo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <!-- Seta de voltar para o index no canto superior esquerdo -->
+    <a href="index.html" id="arrow-back">
+        <i class="bi bi-arrow-left-circle-fill"></i>
+    </a>
+    <!-- Áudio de fundo, com volume baixo -->
+    <audio id="audio-fundo" src="audios/audio_fundo.mpeg" autoplay loop></audio>
+
+    <script>
+        // Define o volume do áudio de fundo para 20%
+        document.getElementById('audio-fundo').volume = 0.15;
+    </script>
+
+    <div class="gallery-lateral gallery-esquerda">
+        <img src="artesanato/q1.jpg" alt="Fundo 1" onclick="changeBackground('person/Essa aqui.jpg')">
+        <img src="artesanato/q2.jpg" alt="Fundo 2" onclick="changeBackground('person/Essa aqui.jpg')">
+        <img src="artesanato/q3.jpg" alt="Fundo 3" onclick="changeBackground('person/Essa aqui.jpg')">
+    </div>
+    <div class="gallery-lateral gallery-direita">
+        <img src="artesanato/q4.jpg" alt="Fundo 4" onclick="changeBackground('person/Essa aqui.jpg')">
+        <img src="artesanato/q5.jpg" alt="Fundo 5" onclick="changeBackground('person/Essa aqui.jpg')">
+        <img src="artesanato/q6.jpg" alt="Fundo 6" onclick="changeBackground('person/Essa aqui.jpg')">
+    </div>
+
+    <script>
+        // Texto que será exibido no balão
+        const textoBalao = "Oi, gente! Eu sou o João um dos artesãos de Tefé e quero te convidar pra conhecer a nossa Casa do Artesão, lá no Porto Fluvial. Cada peça que você encontra aqui dos entalhes em madeira às pinturas cheias de cor carrega um pedacinho da nossa Amazônia e da história de quem a fez. E quando chega o Dia do Artesão, a festa é garantida: mais de 40 mãos talentosas se juntam numa feira cheia de cultura, criatividade e amor pela nossa terra. Bora prestigiar?";
+        const balao = document.getElementById('balao-fala');
+        const personagem = document.getElementById('img-canto-inferior');
+        let i = 0;
+
+        function escreverTexto() {
+            if (i <= textoBalao.length) {
+                balao.textContent = textoBalao.slice(0, i);
+                i++;
+                setTimeout(escreverTexto, 55); // velocidade da digitação
+            } else {
+                // Após terminar de escrever, espera 3 segundos e esconde o personagem e o balão
+                setTimeout(() => {
+                    balao.style.display = 'none';
+                    personagem.style.display = 'none';
+                }, 2000);
+            }
+        }
+
+        escreverTexto();
+    </script>
+
+    <script>
+        const backgrounds = [
+            'artesanato/direita.jpg',
+            'artesanato/esquerda.jpg',
+            'artesanato/fundo.jpg'
+        ];
+        let currentIndex = 0;
+
+        function changeBackground(imageUrl) {
+            document.body.style.opacity = 0.5;
+            setTimeout(() => {
+                document.body.style.backgroundImage = `url('${imageUrl}')`;
+                document.body.style.opacity = 1;
+                if (backgrounds.includes(imageUrl)) {
+                    currentIndex = backgrounds.indexOf(imageUrl);
+                }
+            }, 350);
+        }
+
+        function nextBackground() {
+            currentIndex = (currentIndex + 1) % backgrounds.length;
+            changeBackground(backgrounds[currentIndex]);
+        }
+
+        function prevBackground() {
+            currentIndex = (currentIndex - 1 + backgrounds.length) % backgrounds.length;
+            changeBackground(backgrounds[currentIndex]);
+        }
+
+        // Atalhos de teclado: seta esquerda e direita
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') nextBackground();
+            if (e.key === 'ArrowLeft') prevBackground();
+        });
+    </script>
+
+    <style>
+    .gallery-lateral {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        z-index: 2;
+    }
+    .gallery-esquerda {
+        left: 30px;
+    }
+    .gallery-direita {
+        right: 30px;
+    }
+    .gallery-lateral img {
+        width: 250px;
+        height: 170px;
+        object-fit: cover;
+        cursor: pointer;
+        border: 2.5px solid #aefcbe;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+        transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+        background: #fff;
+        opacity: 0.93;
+    }
+    .gallery-lateral img:hover {
+        transform: scale(1.09) rotate(-2deg);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.32);
+        border: 2.5px solid #fff;
+        opacity: 1;
+    }
+
+    .img-destaque {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) scale(1.8) !important;
+        width: 60vw !important;
+        height: auto !important;
+        max-width: 90vw !important;
+        max-height: 80vh !important;
+        z-index: 9999 !important;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+        border: 4px solid #aefcbe;
+        border-radius: 18px;
+        background: #fff;
+        cursor: zoom-out;
+        transition: all 0.4s cubic-bezier(.4,2,.6,1);
+    }
+
+    /* Estilo para o modal de imagem */
+    #modal-imagem {
+        display: none;
+        position: fixed;
+        z-index: 10000;
+        left: 0;
+        top: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.85);
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    #modal-imagem.active {
+        display: flex;
+    }
+    #modal-imagem img {
+        max-width: 90vw;
+        max-height: 80vh;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+        background: #fff;
+        border: 4px solid #aefcbe;
+        object-fit: contain;
+    }
+    #fechar-modal {
+        position: absolute;
+        top: 24px;
+        right: 40px;
+        font-size: 2.5rem;
+        color: #fff;
+        cursor: pointer;
+        z-index: 10001;
+        user-select: none;
+    }
+    </style>
+
+    <!-- Modal para exibir imagem em destaque -->
+    <div id="modal-imagem">
+        <span id="fechar-modal">&times;</span>
+        <img id="imagem-modal" src="" alt="Imagem em destaque">
+    </div>
+
+    <script>
+    // Seleciona todas as imagens das galerias laterais
+    document.querySelectorAll('.gallery-lateral img').forEach(img => {
+        img.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const modal = document.getElementById('modal-imagem');
+            const imgModal = document.getElementById('imagem-modal');
+            imgModal.src = this.src;
+            modal.classList.add('active');
+        });
+    });
+
+    // Fecha o modal ao clicar no X ou fora da imagem
+    document.getElementById('fechar-modal').onclick = function() {
+        document.getElementById('modal-imagem').classList.remove('active');
+    };
+    document.getElementById('modal-imagem').onclick = function(e) {
+        if (e.target === this) {
+            this.classList.remove('active');
+        }
+    };
+    </script>
+
+</body>
+
+</html>

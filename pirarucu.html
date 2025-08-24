@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Passeio Interativo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <!-- Seta de voltar para o index no canto superior esquerdo -->
+    <a href="index.html" id="arrow-back">
+        <i class="bi bi-arrow-left-circle-fill"></i>
+    </a>
+    <!-- Áudio principal -->
+    <audio id="audio-principal" src="audios/pescador.mp4" autoplay></audio>
+    <!-- Áudio de fundo, com volume baixo -->
+    <audio id="audio-fundo" src="audios/audio_fundo.mpeg" autoplay loop></audio>
+
+    <script>
+        // Define o volume do áudio de fundo para 20%
+        document.getElementById('audio-fundo').volume = 0.2;
+    </script>
+
+    <div class="gallery">
+        <img src="pirarucu/front tch pirarucu.jpg" alt="Fundo 1" onclick="changeBackground('pirarucu/front tch pirarucu.jpg')">
+        <img src="pirarucu/pirarucu direita ou eszaquerda.jpg" alt="Fundo 3" onclick="changeBackground('pirarucu/pirarucu direita ou eszaquerda.jpg')">
+        <img src="pirarucu/pirarucu front tech.jpg" alt="Fundo 1" onclick="changeBackground('pirarucu/pirarucu front tech.jpg')">
+        <img src="pirarucu/pirarucu ft direita.jpg" alt="Fundo 1" onclick="changeBackground('pirarucu/pirarucu ft direita.jpg')">
+    </div>
+
+    <!-- Imagem fixa no canto inferior esquerdo -->
+    <img src="person/pescador.png" alt="Descrição" id="img-canto-inferior" class="sem-borda">
+
+    <!--  balão de fala do personagem   -->
+    <div id="balao-fala"></div>
+
+    <script>
+        // Texto que será exibido no balão
+        const textoBalao = "Oi, amigo!  Eu sou o Josué, um pescador de Tefé e quero te levar pra conhecer a Feira do Pirarucu! Todo ano, a gente traz o pirarucu fresquinho, vindo do manejo sustentável, direto pro Mirante das Mangueiras. É peixe de qualidade, preço justo e com muito respeito à natureza. Além de garantir o sustento das nossas famílias, essa festa mostra a força da Amazônia e o sabor único do nosso pirarucu. Vem prestigiar esse trabalho feito com tanto carinho e tradição!";
+        const balao = document.getElementById('balao-fala');
+        const personagem = document.getElementById('img-canto-inferior');
+        let i = 0;
+
+        function escreverTexto() {
+            if (i <= textoBalao.length) {
+                balao.textContent = textoBalao.slice(0, i);
+                i++;
+                setTimeout(escreverTexto, 55); // velocidade da digitação
+            } else {
+                // Após terminar de escrever, espera 3 segundos e esconde o personagem e o balão
+                setTimeout(() => {
+                    balao.style.display = 'none';
+                    personagem.style.display = 'none';
+                }, 2000);
+            }
+        }
+
+        escreverTexto();
+    </script>
+
+    <!-- Seta para voltar -->
+    <div id="arrow-left" onclick="prevBackground()">
+        <i class="bi bi-arrow-left-circle-fill"></i>
+    </div>
+
+    <!-- Seta para avançar -->
+    <div id="arrow-right" onclick="nextBackground()">
+        <i class="bi bi-arrow-right-circle-fill"></i>
+    </div>
+
+    <!-- Seta central para frente (seta para cima) -->
+    <div id="arrow-forward" onclick="nextBackground()">
+        <i class="bi bi-arrow-up-circle-fill"></i>
+    </div>
+
+    <script>
+        const backgrounds = [
+            'pirarucu/front tch pirarucu.jpg',
+            'pirarucu/pirarucu direita ou eszaquerda.jpg',
+            'pirarucu/pirarucu front tech.jpg',
+            'pirarucu/pirarucu ft direita.jpg'
+        ];
+        let currentIndex = 0;
+
+        function changeBackground(imageUrl) {
+            document.body.style.opacity = 0.5;
+            setTimeout(() => {
+                document.body.style.backgroundImage = `url('${imageUrl}')`;
+                document.body.style.opacity = 1;
+                if (backgrounds.includes(imageUrl)) {
+                    currentIndex = backgrounds.indexOf(imageUrl);
+                }
+            }, 350);
+        }
+
+        function nextBackground() {
+            currentIndex = (currentIndex + 1) % backgrounds.length;
+            changeBackground(backgrounds[currentIndex]);
+        }
+
+        function prevBackground() {
+            currentIndex = (currentIndex - 1 + backgrounds.length) % backgrounds.length;
+            changeBackground(backgrounds[currentIndex]);
+        }
+
+        // Atalhos de teclado: seta esquerda e direita
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') nextBackground();
+            if (e.key === 'ArrowLeft') prevBackground();
+        });
+    </script>
+</body>
+</html>
